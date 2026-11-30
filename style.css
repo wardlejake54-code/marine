@@ -126,6 +126,12 @@ body {
     }
 }
 
+@media (max-width: 800px) {
+    .banner-track p {
+        font-size: 17px;
+    }
+}
+
 .popup-overlay {
     z-index: 999999;
     position: fixed;
