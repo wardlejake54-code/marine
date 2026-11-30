@@ -1,0 +1,152 @@
+// ============ Popup window ============
+document.addEventListener("DOMContentLoaded", () => {
+    const popupOverlay = document.getElementById("popupOverlay");
+    const closeBtn = document.getElementById("closeBtn");
+    const actionBtn = document.getElementById("actionBtn");
+
+    if (!popupOverlay || !closeBtn || !actionBtn) return;
+    const popupShownKey = "referralPopupShown";
+
+    if (localStorage.getItem(popupShownKey) === "true") return;
+
+    localStorage.setItem(popupShownKey, "true");
+    popupOverlay.classList.add("show");
+    popupOverlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+
+    const closePopup = () => {
+        popupOverlay.classList.remove("show");
+        popupOverlay.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    };
+
+    closeBtn.addEventListener("click", closePopup);
+    actionBtn.addEventListener("click", closePopup);
+
+    popupOverlay.addEventListener("click", (event) => {
+        if (event.target === popupOverlay) {
+            closePopup();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && popupOverlay.classList.contains("show")) {
+            closePopup();
+        }
+    });
+});
+
+
+/* ====== Popup styles ====== */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: rgba(0, 27, 37, 0.6);
+    z-index: 200000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    padding: 20px;
+}
+
+.popup-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.popup-box {
+    background: linear-gradient(to bottom right, var(--button-bg-1), var(--button-bg-2));
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    border: solid 1px var(--pure-white);
+    padding: 40px 30px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transform: scale(0.7);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.popup-overlay.show .popup-box {
+    transform: scale(1);
+}
+
+.popup-content h2 {
+    font-size: 24px;
+    color: var(--off-white);
+    margin-bottom: 15px;
+    margin-top: 15px;
+    font-weight: 900;
+    -webkit-text-stroke: 1px black;
+}
+
+.popup-content p {
+    font-size: 15px;
+    color: var(--off-white);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    outline: none ;
+    font-size: 28px;
+    color: var(--off-white);
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.close-btn:hover {
+    color: var(--pure-white);
+    transform: scale(1.2);
+}
+
+.action-btn {
+    background: transparent;
+    border: solid 2px var(--off-white);
+    padding: 12px 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.action-btn:hover {
+    background-color: var(--button-hover-colour);
+    transform: scale(1.1);
+}
+
+.action-btn a {
+    color: var(--off-white);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* ====== Popup window mobile styles ====== */
+@media (max-width: 480px) {
+    .popup-box {
+        padding: 30px 20px;
+    }
+
+    .popup-content h2 {
+        font-size: 20px;
+    }
+
+    .popup-content p {
+        font-size: 14px;
+    }
+}
