@@ -129,6 +129,7 @@ body {
 @media (max-width: 800px) {
     .banner-track p {
         font-size: 16px;
+        color: green;
     }
 }
 
